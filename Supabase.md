@@ -23,6 +23,8 @@
 | DEVICE_NAME | VARCHAR(100) | Name of device |
 |DEVICE_USAGE| BOOLEAN | Either CONSUMER (0) or PRODUCER (1)|
 |DEVICE_PRIORITY| VARCHAR(10) | Device priority from 1-10|
+| DEVICE_WATTAGE | FLOAT(25) | On setup user will choose device and enter their own devices wattage |
+| DEVICE_VOLTAGE | FLOAT(25) | Same as DEVICE_WATTAGE |
 
 ---
 ## SYSTEMS_TBL - list of Solar system monitoring tools the app is compatible with
