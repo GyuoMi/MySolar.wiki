@@ -22,10 +22,10 @@
 | DEVICE_ID | INT AUTO_INCREMENT | Unique identifier for each device |
 | DEVICE_NAME | VARCHAR(100) | Name of device |
 |DEVICE_USAGE| BOOLEAN | Either CONSUMER (0) or PRODUCER (1)|
-|DEVICE_PRIORITY| VARCHAR(10) | Device priority from 1-10|
 | DEVICE_WATTAGE | FLOAT(25) | On setup user will choose device and enter their own devices wattage |
 | DEVICE_VOLTAGE | FLOAT(25) | Same as DEVICE_WATTAGE |
-
+|DEVICE_NORMAL|BOOLEAN|Boolean for running solar normally or off the grid|
+|DEVICE_LOADSHEDDING|BOOLEAN|Boolean for running during loadshedding or not|
 ---
 ## SYSTEMS_TBL - list of Solar system monitoring tools the app is compatible with
 
@@ -46,8 +46,6 @@
 | SETUP_ID | INT | Unique identifier for each custom device setup |
 | USER_ID | INT | Part of a composite key to be paired with |
 | DEVICE_ID | INT | Other composite key that should show what device the user has |
-|SETUP_NORMAL|BOOLEAN|Boolean for running solar normally or off the grid|
-|SETUP_LOADSHEDDING|BOOLEAN|Boolean for running during loadshedding or not|
 
 
 
