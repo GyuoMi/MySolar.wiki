@@ -46,6 +46,8 @@
 | SETUP_ID | INT | Unique identifier for each custom device setup |
 | USER_ID | INT | Part of a composite key to be paired with |
 | DEVICE_ID | INT | Other composite key that should show what device the user has |
+|SETUP_NORMAL|BOOLEAN|Boolean for running solar normally or off the grid|
+|SETUP_LOADSHEDDING|BOOLEAN|Boolean for running during loadshedding or not|
 
 
 
