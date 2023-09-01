@@ -170,4 +170,4 @@ Deletes all manual user systems from the manual table based on the provided user
 
 ---
 
-This documentation provides an overview of the `Database` class and its methods. Developers can use these methods to interact with the Supabase database and perform CRUD (Create, Read, Update, Delete) operations on various tables.
+This documentation provides an overview of the `Database` class and its methods. Use these methods to interact with the Supabase database and perform CRUD (Create, Read, Update, Delete) operations on various tables.
