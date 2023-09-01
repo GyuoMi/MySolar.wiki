@@ -2,27 +2,27 @@
 
 ## Creating function
 - User
-`  createUser(String name, int systemType, String password, String address);`
+  `createUser(String name, int systemType, String password, String address);`
 
 - Devices
- ` createDevice(String name, bool deviceUsage, String priority, double wattage, double deviceVoltage, bool normalSetting, bool loadSheddingSetting);`
+   `createDevice(String name, bool deviceUsage, String priority, double wattage, double deviceVoltage, bool normalSetting, bool loadSheddingSetting);`
   
 - Manual System
-`  createManualSystem(String name, double capacity, double maxProduction, int count, double dailyUsage);`
+  `createManualSystem(String name, double capacity, double maxProduction, int count, double dailyUsage);`
 
 - Records
-`  //might need to change time from being a string.`
+   `//might need to change time from being a string.`
   `createRecord(Device id, String time, double minutesUsed);`
 
 ## Reading functions
 - User
-`  getUserDetails();`
+  `getUserDetails();`
 
 - System
-`  getSystems();`
+  `getSystems();`
 
 - Manual User system
-`  getManualSystemDetails();`
+  `getManualSystemDetails();`
 
 - Devices
   `getUserDevices();`
@@ -30,12 +30,12 @@
 
 ## Updating functions
 - User
- ` updateUserName(String name);`
+  `updateUserName(String name);`
   `updateUserPassword(String password);`
   `updateUserAddress(String address);`
 
 - Devices
- ` updateDeviceName(int id, String name);`
+  `updateDeviceName(int id, String name);`
   `updateDeviceUsage(int id, bool deviceUsage);`
   `updateDeviceWattage(int id, double wattage);`
   `updateDeviceVoltage(int id, double deviceVoltage);`
@@ -50,14 +50,14 @@
   `updateManualDailyUsage(double dailyUsage);`
 
 - System 
-`  updateSystemName(String name);`
+  `updateSystemName(String name);`
 
 ## Deleting Fuctions
 - User
-`  deleteUser();`
+  `deleteUser();`
 
 - Devices
-`  deleteDevice(int deviceId);`
+  `deleteDevice(int deviceId);`
 
 - Manual User System
-`  deleteManualUserSystem(int userId);`
+  `deleteManualUserSystem(int userId);`
