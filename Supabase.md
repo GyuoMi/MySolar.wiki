@@ -13,7 +13,7 @@
 |USER_ADDRESS | VARCHAR(100) | Should store coordinates that the user will select via some Google Maps interface (option should only be selectable for manual users)|
 
 ---
-## DEVICES_TBL - list of selectable devices/appliances for manual users
+## DEVICE_TBL - list of selectable devices/appliances for manual users
 
 ---
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | DEVICE_ID | INT AUTO_INCREMENT | Unique identifier for each device |
 | DEVICE_NAME | VARCHAR(100) | Name of device |
-|DEVICE_USAGE| BOOLEAN | Either CONSUMER (0) or PRODUCER (1)|
+|DEVICE_USAGE| BOOLEAN | Either CONSUMER (0/False) or PRODUCER (1/True)|
 | DEVICE_WATTAGE | FLOAT(25) | On setup user will choose device and enter their own devices wattage |
 | DEVICE_VOLTAGE | FLOAT(25) | Same as DEVICE_WATTAGE |
 |DEVICE_NORMAL|BOOLEAN|Boolean for running solar normally or off the grid|
