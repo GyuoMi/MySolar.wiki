@@ -24,8 +24,8 @@
 |DEVICE_USAGE| BOOLEAN | Either CONSUMER (0/False) or PRODUCER (1/True)|
 | DEVICE_WATTAGE | FLOAT(25) | On setup user will choose device and enter their own devices wattage |
 | DEVICE_VOLTAGE | FLOAT(25) | Same as DEVICE_WATTAGE |
-|DEVICE_NORMAL|BOOLEAN|Boolean for running solar normally or off the grid|
-|DEVICE_LOADSHEDDING|BOOLEAN|Boolean for running during loadshedding or not|
+|DEVICE_NORMAL|BOOLEAN|Boolean for running solar (0/False) normally or off the grid (1/True) |
+|DEVICE_LOADSHEDDING|BOOLEAN|Boolean for running during loadshedding (1/True) or not (0/False)|
 ---
 ## SYSTEMS_TBL - list of Solar system monitoring tools the app is compatible with
 
