@@ -33,7 +33,7 @@ var data = await db.getUserDetails(...);
   }
 ]
 ```
-### To extract information out of json
+### To extract information out
 ```dart
 var name = data[0]['user_name'];
 
