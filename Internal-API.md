@@ -53,6 +53,7 @@ of all corresponding fields and functions exclusive to that interface
 
 
 ## Class Breakdown
+This documentation provides an overview of the `Database` class and its methods. Use these methods to interact with the Supabase database and perform CRUD (Create, Read, Update, Delete) operations on various tables.
 
 The class defines several tables and their associated column names:
 
@@ -104,112 +105,112 @@ The class defines several tables and their associated column names:
 
 ### Creating Records
 
-#### `Future createUser(String name, int systemType, String password, String address)`
+- `createUser(String name, int systemType, String password, String address)`
 
 Creates a new user record in the user table with the provided information.
 
-#### `Future createDevice(int id, String name, bool usage, double wattage, double voltage, bool normalSetting, bool loadSheddingSetting)`
+- `createDevice(int id, String name, bool usage, double wattage, double voltage, bool normalSetting, bool loadSheddingSetting)`
 
 Creates a new device record in the device table with the provided information and associates it with a user.
 
-#### `Future createManualSystem(String name, double capacity, double maxProduction, int count, double dailyUsage)`
+- `createManualSystem(String name, double capacity, double maxProduction, int count, double dailyUsage)`
 
 Creates a new manual system record in the manual table with the provided information.
 
-#### `Future createRecord(int id, String time, double minutes)`
+- `createRecord(int id, String time, double minutes)`
 
 Creates a new record in the records table with the provided information and associates it with a device.
 
 ### Updating Records
 
-#### `Future updateUserName(int id, String name)`
+- `updateUserName(int id, String name)`
 
 Updates the user's name in the user table with the provided user ID.
 
-#### `Future updateUserPassword(int id, String password)`
+- `updateUserPassword(int id, String password)`
 
 Updates the user's password in the user table with the provided user ID.
 
-#### `Future updateUserAddress(int id, String address)`
+- `updateUserAddress(int id, String address)`
 
 Updates the user's address in the user table with the provided user ID.
 
-#### `Future updateDeviceName(int id, String name)`
+- `updateDeviceName(int id, String name)`
 
 Updates the device's name in the device table with the provided device ID.
 
-#### `Future updateDeviceUsage(int id, bool usage)`
+- `updateDeviceUsage(int id, bool usage)`
 
 Updates the device's usage status in the device table with the provided device ID.
 
-#### `Future updateDeviceWattage(int id, double wattage)`
+- `updateDeviceWattage(int id, double wattage)`
 
 Updates the device's wattage in the device table with the provided device ID.
 
-#### `Future updateDeviceVoltage(int id, double voltage)`
+- `updateDeviceVoltage(int id, double voltage)`
 
 Updates the device's voltage in the device table with the provided device ID.
 
-#### `Future updateDeviceNormalSetting(int id, bool normalSetting)`
+- `updateDeviceNormalSetting(int id, bool normalSetting)`
 
 Updates the device's normal setting status in the device table with the provided device ID.
 
-#### `Future updateDeviceLoadSheddingSetting(int id, bool loadSheddingSetting)`
+- `updateDeviceLoadSheddingSetting(int id, bool loadSheddingSetting)`
 
 Updates the device's load shedding setting status in the device table with the provided device ID.
 
-#### `Future updateManualName(int id, String name)`
+- `updateManualName(int id, String name)`
 
 Updates the manual system's name in the manual table with the provided manual system ID.
 
-#### `Future updateManualCapacity(int id, double capacity)`
+- `updateManualCapacity(int id, double capacity)`
 
 Updates the manual system's capacity in the manual table with the provided manual system ID.
 
-#### `Future updateManualMaxProduction(int id, String maxProduction)`
+- `updateManualMaxProduction(int id, String maxProduction)`
 
 Updates the manual system's max production in the manual table with the provided manual system ID.
 
-#### `Future updateManualCount(int id, int count)`
+- `updateManualCount(int id, int count)`
 
 Updates the manual system's count in the manual table with the provided manual system ID.
 
-#### `Future updateManualDailyUsage(int id, double dailyUsage)`
+- `updateManualDailyUsage(int id, double dailyUsage)`
 
 Updates the manual system's daily usage in the manual table with the provided manual system ID.
 
 ### Reading Records
 
-#### `Future getUserDetails(int id)`
+- `getUserDetails(int id)`
 
 Retrieves user details from the user table based on the provided user ID.
 
-#### `Future getSystems()`
+- `getSystems()`
 
 Retrieves all systems from the systems table.
 
-#### `Future getManualSystemDetails(int id)`
+- `getManualSystemDetails(int id)`
 
 Retrieves manual system details from the manual table based on the provided user ID.
 
-#### `Future getUserDevices(int id)`
+- `getUserDevices(int id)`
 
 Retrieves user devices from the setup table based on the provided user ID.
 
-#### `Future getDevice(int id, int singleDeviceId)`
+- `getDevice(int id, int singleDeviceId)`
 
 Retrieves a specific device from the setup table based on the provided user ID and device ID.
 
 ### Deleting Records
 
-#### `Future deleteDevice(int id, int singleDeviceId)`
+- `deleteDevice(int id, int singleDeviceId)`
 
 Deletes a specific device from the setup table based on the provided user ID and device ID, and also deletes the corresponding device record from the device table.
 
-#### `Future deleteManualUserSystem(int id)`
+- `deleteManualUserSystem(int id)`
 
 Deletes all manual user systems from the manual table based on the provided user ID.
 
 ---
 
-This documentation provides an overview of the `Database` class and its methods. Use these methods to interact with the Supabase database and perform CRUD (Create, Read, Update, Delete) operations on various tables.
+
