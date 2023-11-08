@@ -4,17 +4,55 @@
 
 The `Database` class is a Dart class used for interacting with a Supabase database. It provides methods for performing various database operations, including creating, updating, reading, and deleting records in different database tables.
 
+## Database API usage
+```dart
+//create database class instance assigning it to a interface
+IUserPersistence db = DatabaseApi();
+
+/*
+assigning the class to an Interface allows the user to only be shown functions
+exclusive to said interface.
+eg: IUserPersistence will only contain functions to CRUD the user table.
+*/
+
+//call function and store return value 
+var data = await db.getUserDetails(...);
+```
+## Data Return Example
+```dart
+//data is returned as an array of maps.
+[
+  {
+    'user_id' : 1,
+    'user_name' : SolarMan,
+    ....
+    'user_address' : some_address
+  },
+  {
+ ...
+  }
+]
+```
+### To extract information out of json
+```dart
+var name = data[0]['user_name'];
+
+// or
+
+var name = data[0][db.userName];
+
+/* 
+as a DatabaseApi instance assigned to an interface has the list 
+of all corresponding fields and functions exclusive to that interface
+*/
+```  
+
 ## Back-end Database Architecture
 ![MySolarDatabaseSoftwareArchitecture drawio](https://github.com/GyuoMi/MySolar/assets/46680594/de91f658-8631-4d3b-ab2f-df4c96e8c621)
 
 
-## Class Fields
 
-### Supabase Client
-
-- `static SupabaseClient supabase`: A static field representing the Supabase client used for database operations.
-
-## Database Tables and Columns
+## Class Breakdown
 
 The class defines several tables and their associated column names:
 
