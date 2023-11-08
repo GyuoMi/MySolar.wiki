@@ -126,112 +126,84 @@ function for the TrackingPage that will return the current time, rounded to the 
 ### Creating Records
 
 - `createUser(String name, int systemType, String password, String address)`
-
 Creates a new user record in the user table with the provided information.
 
 - `createDevice(int id, String name, bool usage, double wattage, double voltage, bool normalSetting, bool loadSheddingSetting)`
-
 Creates a new device record in the device table with the provided information and associates it with a user.
 
 - `createManualSystem(String name, double capacity, double maxProduction, int count, double dailyUsage)`
-
 Creates a new manual system record in the manual table with the provided information.
 
 - `createRecord(int id, String time, double minutes)`
-
 Creates a new record in the records table with the provided information and associates it with a device.
 
 ### Updating Records
 
 - `updateUserName(int id, String name)`
-
 Updates the user's name in the user table with the provided user ID.
 
 - `updateUserPassword(int id, String password)`
-
 Updates the user's password in the user table with the provided user ID.
 
 - `updateUserAddress(int id, String address)`
-
 Updates the user's address in the user table with the provided user ID.
 
 - `updateDeviceName(int id, String name)`
-
 Updates the device's name in the device table with the provided device ID.
 
 - `updateDeviceUsage(int id, bool usage)`
-
 Updates the device's usage status in the device table with the provided device ID.
 
 - `updateDeviceWattage(int id, double wattage)`
-
 Updates the device's wattage in the device table with the provided device ID.
 
 - `updateDeviceVoltage(int id, double voltage)`
-
 Updates the device's voltage in the device table with the provided device ID.
 
 - `updateDeviceNormalSetting(int id, bool normalSetting)`
-
 Updates the device's normal setting status in the device table with the provided device ID.
 
 - `updateDeviceLoadSheddingSetting(int id, bool loadSheddingSetting)`
-
 Updates the device's load shedding setting status in the device table with the provided device ID.
 
 - `updateManualName(int id, String name)`
-
 Updates the manual system's name in the manual table with the provided manual system ID.
 
 - `updateManualCapacity(int id, double capacity)`
-
 Updates the manual system's capacity in the manual table with the provided manual system ID.
 
 - `updateManualMaxProduction(int id, String maxProduction)`
-
 Updates the manual system's max production in the manual table with the provided manual system ID.
 
 - `updateManualCount(int id, int count)`
-
 Updates the manual system's count in the manual table with the provided manual system ID.
 
 - `updateManualDailyUsage(int id, double dailyUsage)`
-
 Updates the manual system's daily usage in the manual table with the provided manual system ID.
 
 ### Reading Records
 
 - `getUserDetails(int id)`
-
 Retrieves user details from the user table based on the provided user ID.
 
 - `getSystems()`
-
 Retrieves all systems from the systems table.
 
 - `getManualSystemDetails(int id)`
-
 Retrieves manual system details from the manual table based on the provided user ID.
 
 - `getUserDevices(int id)`
-
 Retrieves user devices from the setup table based on the provided user ID.
 
 - `getDevice(int id, int singleDeviceId)`
-
 Retrieves a specific device from the setup table based on the provided user ID and device ID.
 
 ### Deleting Records
 
 - `deleteDevice(int id, int singleDeviceId)`
-
 Deletes a specific device from the setup table based on the provided user ID and device ID, and also deletes the corresponding device record from the device table.
 
 - `deleteManualUserSystem(int id)`
-
 Deletes all manual user systems from the manual table based on the provided user ID.
 
-
 ---
-
-
