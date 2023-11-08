@@ -4,6 +4,10 @@
 
 The `Database` class is a Dart class used for interacting with a Supabase database. It provides methods for performing various database operations, including creating, updating, reading, and deleting records in different database tables.
 
+## Back-end Database Architecture
+![MySolarDatabaseSoftwareArchitecture drawio](https://github.com/GyuoMi/MySolar/assets/46680594/de91f658-8631-4d3b-ab2f-df4c96e8c621)
+
+
 ## Class Fields
 
 ### Supabase Client
