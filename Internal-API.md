@@ -102,6 +102,26 @@ The class defines several tables and their associated column names:
 - `setupTable`: Name of the setup table.
 
 ## Class Methods
+### Database Postgres Functions
+Database functions are used to provide complex calculations on the server side.
+ 
+-  `calculateAllTimeTotals(int id)`
+calculates the all time totals for solar panel production as well as total device usage from grid and solar power
+
+- `calculateDailyTotals(int id)`
+calculates the totals since the beginning of the day for solar panel production as well as total device usage from grid and solar power
+
+- `calculateWeeklyTotals(int id)`
+calculates the totals for the past 7 days for solar panel production as well as total device usage from grid and solar power
+
+- `calculateMonthlyTotals(int id)`
+calculates the totals for the past 30 days for solar panel production as well as total device usage from grid and solar power
+
+- `getHourlyTotals(int id)`
+returns totals calculated by the Supabase function calculate_hourly_totals according to which 4hr interval it is on. The return is the same as the above functions
+
+- `getTime()`
+function for the TrackingPage that will return the current time, rounded to the nearest 4hr interval
 
 ### Creating Records
 
@@ -210,6 +230,7 @@ Deletes a specific device from the setup table based on the provided user ID and
 - `deleteManualUserSystem(int id)`
 
 Deletes all manual user systems from the manual table based on the provided user ID.
+
 
 ---
 
