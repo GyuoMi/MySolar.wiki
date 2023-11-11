@@ -207,3 +207,19 @@ Deletes a specific device from the setup table based on the provided user ID and
 Deletes all manual user systems from the manual table based on the provided user ID.
 
 ---
+# Authentication API
+## Overview
+The `AuthRepository` class is a Dart implementation that serves as an interface to handle authentication operations using the Supabase client. It encapsulates the authentication functionalities provided by Supabase.
+## Usage Guide
+```dart
+IAuthRepository auth = AuthRepository();
+
+try {
+  await auth.signInEmailAndPassword("email@gmail.com", "password");
+}on AuthException catch(error) {
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.message),backgroundColor: Theme.of(context).colorScheme.error,));
+
+} catch (error){
+  print(error.toString());
+}```
+
