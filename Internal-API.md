@@ -223,3 +223,8 @@ try {
   print(error.toString());
 }```
 
+- `signInEmailAndPassword(String email, String password)` communicates with Supabase to sign in user and set session information
+
+- `signUpEmailAndPassword(String email, String password)` creates a new user and inserts them into the Supabase Auth table
+- `signOut()` removes current session information and logs out user.
+
