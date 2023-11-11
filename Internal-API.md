@@ -250,3 +250,41 @@ int solarPanelAmount = LoggedInUser.getSolarPanelAmount();
 double panelProduction = LoggedInUser.getProductionOfSolarPanel();
 int batteryCapacity = LoggedInUser.getBatteryCapacityInWatts();
 ```
+## Class Breakdown
+### Properties
+User Information
+
+- `userId`: int - The unique identifier for the user.
+- `systemId`: int - The unique identifier for the user's associated solar energy system.
+- `userEmail`: String - The email address of the user.
+- `userPassword`: String - The password of the user.
+- `userAddress`: String - The address of the user.
+
+Solar Energy System Information
+
+- `systemName`: String - The name of the solar energy system.
+- `amountOfSolarPanels`: int - The number of solar panels in the system.
+- `solarPanelProduction`: double - The production efficiency of a single solar panel.
+- `batteryCapacityInWatts`: int - The total capacity of the system's battery in watts.
+
+Methods
+User Information
+
+- `setUser(int id, int sysId, String email, String password, String address)`: Sets the user information with the provided parameters.
+- `getUserId()`: int: Returns the user's unique identifier.
+- `getSystemId()`: int: Returns the unique identifier of the user's associated solar energy system.
+- `getEmail()`: String: Returns the user's email address.
+- `getPassword()`: String: Returns the user's password.
+- `getAddress()`: String: Returns the user's address.
+- `setSystemId(int id)`: Sets the system identifier for the user.
+- `setEmail(String email)`: Sets the user's email address.
+- `setPassword(String password)`: Sets the user's password.
+- `setAddress(String address)`: Sets the user's address.
+
+Solar Energy System Information
+
+- `setSystem(String name, int panels, double panelProduction, int batteryCapacity)`: Sets the solar energy system information with the provided parameters.
+- `getSystemName()`: String: Returns the name of the solar energy system.
+- `getSolarPanelAmount()`: int: Returns the number of solar panels in the system.
+- `getProductionOfSolarPanel()`: double: Returns the production efficiency of a single solar panel.
+- `getBatteryCapacityInWatts()`: int: Returns the total capacity of the system's battery in watts.
