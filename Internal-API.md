@@ -228,4 +228,25 @@ try {
 
 - `signUpEmailAndPassword(String email, String password)` creates a new user and inserts them into the Supabase Auth table
 - `signOut()` removes current session information and logs out user.
+---
+# User Session API
+## Overview
+The LoggedInUser class represents a logged-in user. It encapsulates information of the current user and their associated solar energy system.
+## Usage Guide
+```dart
+// Setting user information
+LoggedInUser.setUser(1, 101, "user@example.com", "password123", "123 Main St");
+// Setting system information
+LoggedInUser.setSystem("SolarSystem1", 10, 0.75, 5000);
 
+// Retrieving user information
+int userId = LoggedInUser.getUserId();
+String userEmail = LoggedInUser.getEmail();
+String userAddress = LoggedInUser.getAddress();
+
+// Retrieving system information
+String systemName = LoggedInUser.getSystemName();
+int solarPanelAmount = LoggedInUser.getSolarPanelAmount();
+double panelProduction = LoggedInUser.getProductionOfSolarPanel();
+int batteryCapacity = LoggedInUser.getBatteryCapacityInWatts();
+```
