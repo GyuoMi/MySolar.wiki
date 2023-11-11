@@ -221,7 +221,8 @@ try {
 
 } catch (error){
   print(error.toString());
-}```
+}
+```
 
 - `signInEmailAndPassword(String email, String password)` communicates with Supabase to sign in user and set session information
 
