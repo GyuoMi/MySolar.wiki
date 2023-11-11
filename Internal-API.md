@@ -267,7 +267,7 @@ Solar Energy System Information
 - `solarPanelProduction`: double - The production efficiency of a single solar panel.
 - `batteryCapacityInWatts`: int - The total capacity of the system's battery in watts.
 
-Methods
+### Methods
 User Information
 
 - `setUser(int id, int sysId, String email, String password, String address)` Sets the user information with the provided parameters.
