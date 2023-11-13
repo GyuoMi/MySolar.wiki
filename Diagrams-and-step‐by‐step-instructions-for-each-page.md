@@ -27,10 +27,10 @@
 All fields below can be changed in the future.
 
 1. `System Name Field`: allows users to name the system,
-2. `Amount Of Solar Panels`: select the number of solar panels that you have installed. Only numbers can be inserted
-3. `Wattage Per Solar Panel`: the wattage per solar panel. Only numbers can be inserted.
-4. `Capacity Of Battery`: the total capacity of your system if your system.
-
+2. `Amount Of Solar Panels`: select the number of solar panels that you have installed. Only numbers can be inserted.
+3. `Wattage Per Solar Panel`: the wattage per solar panel. Only numbers can be inserted. 
+4. `Capacity Of Battery`: the total capacity of your system if your system.Only numbers can be inserted.
+5. `Next Button`: will redirect users back to the login page, where they will be automatically logged into the app.
 If no input is entered, the default values will be provided. 
 
 ## Home Page
@@ -42,7 +42,7 @@ If no input is entered, the default values will be provided.
 ## Stats Tab
 ![image]()
 ## Settings Page
-![settings_page drawio](https://github.com/GyuoMi/MySolar/assets/46680594/b12280bf-2e50-4a40-974f-82fb4cccf924)
+![settings_page drawio](https://github.com/GyuoMi/MySolar/assets/46680594/8f3988ef-69ed-48ba-a502-81b790155b4b)
 1. `Password Field`: when clicked brings up  keyboard to enter secure password. This can be changed in the future.
 2. `System Name Field`: allows users to name the system,
 3. `Amount Of Solar Panels`: select the number of solar panels that you have installed. Only numbers can be inserted
