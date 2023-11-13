@@ -49,4 +49,4 @@ If no input is entered, the default values will be provided.
 4. `Wattage Per Solar Panel`: the wattage per solar panel. Only numbers can be inserted.
 5. `Capacity Of Battery`: the total capacity of your system if your system.
 6. `System Drop Down Menu`: allows users to select which solar system that they use. This can be changed in the future.
-7. `Save Button`: will save and validate the updates on the server.
+7. `Save Button`: will save and validate the updates on the server. On Success, you will be redirected to the homepage.
