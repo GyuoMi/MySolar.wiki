@@ -38,6 +38,23 @@ If no input is entered, the default values will be provided.
 ### Dashboard and Loadshedding Tab
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179" width=30% height=30%>
 
+1.	`Burger Icon Button`: when clicked shows dropdown menu.
+
+2.	`Logout Button`: when clicked user can logout of their profile.
+
+3.	`Weather Icon`: icon changes based on weather and represents the energy from the solar panels.
+
+4.	`Live Bars`: move to show energy flow.
+
+5.	`Battery Icon`: changes based on battery charge state.
+
+6.	`Menu Bar`: click loadshedding, usage or statistics tab to choose what information is displayed.
+
+7.	`Loadshedding Tab`: when clicked provides information on users loadshedding.
+
+8.	`Loadshedding Timetable`: provides users loadshedding schedule for the day and current stage.
+
+
 ###  Usage Tab
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4" width=30% height=30%>
 
