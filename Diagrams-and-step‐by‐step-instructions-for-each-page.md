@@ -93,6 +93,8 @@ Burger menu overlay to allow navigation between pages.
 ![image]()
 ## Tracking Page
 ![image]()
+## Recommendations Page
+![image]()
 
 ## Settings Page
 ![settings_page drawio](https://github.com/GyuoMi/MySolar/assets/46680594/8f3988ef-69ed-48ba-a502-81b790155b4b)
