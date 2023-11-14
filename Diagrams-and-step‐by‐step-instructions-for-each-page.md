@@ -33,16 +33,16 @@ All fields below can be changed in the future.
 5. `Next Button`: will redirect users back to the login page, where they will be automatically logged into the app.
 If no input is entered, the default values will be provided. 
 
-## Home Page And Loadshedding Tab
+## Home Pages
 ![home](https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179)
 
-## Usage Tab
+###  Usage Tab
 ![usage-3](https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4)
 
-## Stats Tab
+### Stats Tab
 ![statsTab](https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce)
 
-## Burger Menu
+### Burger Menu
 ![burger](https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964)
 
 ## Devices Page
