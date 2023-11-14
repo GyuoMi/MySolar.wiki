@@ -34,6 +34,8 @@ All fields below can be changed in the future.
 If no input is entered, the default values will be provided. 
 
 ## Home Pages
+
+### Dashboard and Loadshedding
 ![home](https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179)
 
 ###  Usage Tab
