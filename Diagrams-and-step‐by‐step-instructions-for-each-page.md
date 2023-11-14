@@ -62,7 +62,7 @@ If no input is entered, the default values will be provided.
 
 2.	Tells us what timeframe’s usage is being displayed.
 
-3.	Scrollable horizontally to see different timeframes (weekly, monthly and total timeframes are available). 
+3.	Scrollable horizontally to see different timeframes (daily, weekly, monthly and total timeframes are available). 
 
 4.	`Key`: tells us what colour represents which usage (solar, grid or battery).
 
