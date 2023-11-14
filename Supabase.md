@@ -294,7 +294,7 @@ $$ LANGUAGE plpgsql;
 ```
 ## get_hourly_totals
 ```sql
-CREATE OR REPLACE FUNCTION get_time()
+CREATE OR REPLACE FUNCTION get_hourly_totals(id INT)
 RETURNS JSON AS $$
 
 DECLARE
