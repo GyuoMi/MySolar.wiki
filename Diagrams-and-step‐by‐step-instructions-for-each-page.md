@@ -36,7 +36,7 @@ If no input is entered, the default values will be provided.
 ## Home Pages
 
 ### Dashboard and Loadshedding Tab
-<img src="https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179" width=30% height=30%>
+<img src="https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179" width=15% height=15%>
 
 ###  Usage Tab
 ![usage-3](https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4) 
