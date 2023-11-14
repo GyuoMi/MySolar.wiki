@@ -58,11 +58,36 @@ If no input is entered, the default values will be provided.
 ###  Usage Tab
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4" width=30% height=30%>
 
+1.	`Usage tab`: when clicked provides information on users' solar, grid and battery usage.
+
+2.	Tells us what timeframe’s usage is being displayed.
+
+3.	Scrollable horizontally to see different timeframes (weekly, monthly and total timeframes are available). 
+
+4.	`Key`: tells us what colour represents which usage (solar, grid or battery).
+
+5.	`Energy amount`: the amount of energy in kWh is displayed.
+
+
 ### Stats Tab
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce" width=30% height=30%>
 
+1.	`Statistics tab`: when clicked displays the users' solar, grid and battery usage in a line graph.
+
+2.	Displays detailed hourly statistics in the form of a line graph.
+
+3.	`Clickable Key`: tells us what colour represents which usage (production, consumption or battery) and it makes the graph customisable allowing the user to choose which lines are being displayed.
+
 ### Burger Menu
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964" width=30% height=30%>
+
+Burger menu overlay to allow navigation between pages. 
+
+1.	`Home Button`: when clicked takes user to home page. 
+
+2.	`Settings Button`: when clicked takes user to settings page. 
+
+3.	`Devices Button`: when clicked takes user to devices page. 
 
 ## Devices Page
 ![image]()
