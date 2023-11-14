@@ -298,19 +298,19 @@ CREATE OR REPLACE FUNCTION get_time()
 RETURNS JSON AS $$
 
 DECLARE
-    last_record_time TIMESTAMP;
-    next_record_time TIMESTAMP;
+    result JSON;
 BEGIN
-    -- Set last_record_time and next_record_time to the current time rounded down to the nearest four-hour interval
-    last_record_time := CURRENT_TIMESTAMP;
-    last_record_time := CURRENT_DATE + ('00:00:00'::TIME+ (EXTRACT(HOUR FROM last_record_time)::INT / 4 * 4) * INTERVAL '1 HOUR');
-    next_record_time := last_record_time + '4 hours'::INTERVAL;
+    SELECT json_agg(
+        json_build_object(
+            'record_interval', TO_CHAR(calculate_hourly_totals.record_interval, 'HH24:MI'),
+            'total_production', calculate_hourly_totals.total_production_power,
+            'total_usage', calculate_hourly_totals.total_usage_power,
+            'total_solar', calculate_hourly_totals.total_solar_power
+        )
+    ) INTO result
+    FROM calculate_hourly_totals(id);
 
-    -- Create the result as a JSON object with the date included
-    RETURN json_build_object(
-      'recent_time', TO_CHAR(last_record_time, 'YYYY-MM-DD HH24:MI:SS'), -- Format the date
-      'next_time', TO_CHAR(next_record_time, 'YYYY-MM-DD HH24:MI:SS')
-    );
+    RETURN result;
 END;
 $$ LANGUAGE plpgsql;
 ```
