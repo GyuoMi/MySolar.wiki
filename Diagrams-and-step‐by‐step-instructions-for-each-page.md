@@ -36,16 +36,16 @@ If no input is entered, the default values will be provided.
 ## Home Pages
 
 ### Dashboard and Loadshedding Tab
-![home](https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179) {:height="50%" width="50%"}
+![home](https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179) {:width="300px"}
 
 ###  Usage Tab
-![usage-3](https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4) {:height="50%" width="50%"}
+![usage-3](https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4) 
 
 ### Stats Tab
-![statsTab](https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce) {:height="50%" width="50%"}
+![statsTab](https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce) 
 
 ### Burger Menu
-![burger](https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964) {:height="50%" width="50%"}
+![burger](https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964)
 
 ## Devices Page
 ![image]()
