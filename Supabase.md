@@ -74,3 +74,265 @@
 | USER_ID | INT | Foreign key from USER_TBL |
 | DEVICE_ID | INT | Foreign key from DEVICE_TBL|
 |RECORDS_MINUTES| FLOAT(25) | Time device was used|
+
+
+# Supabase server side functions
+These detail the various functions that have been written on our Supabase database to do more complex calculations for the tracking, devices and home page(+stats). These would otherwise cause much hang in app, as such they are calculated externally.
+## calculate_all_time_totals
+```sql
+CREATE OR REPLACE FUNCTION calculate_all_time_totals(id INT)
+RETURNS JSON AS $$
+DECLARE
+    total_production FLOAT;
+    total_grid FLOAT;
+    total_solar FLOAT;
+    total_usage FLOAT;
+BEGIN
+    -- Calculate total_production in kW hours based on records_tbl
+    SELECT SUM(device_tbl.device_wattage * records_tbl.records_minutes / 60)
+    INTO total_production
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND device_tbl.device_usage = true;
+
+    -- Calculate total_grid and total_solar based on device_tbl
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = true
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_grid
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id;
+
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = false
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_solar
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id;
+
+    -- Insert the calculated values into the "totals_tbl" table
+    INSERT INTO totals_tbl (user_id, total_usage, total_production, total_grid, total_solar)
+    VALUES (id, total_grid + total_solar, total_production, total_grid, total_solar);
+
+    -- Return the calculated values as a JSON object
+    RETURN json_build_object(
+        'total_production', total_production,
+        'total_grid', total_grid,
+        'total_solar', total_solar,
+        'total_usage', total_grid + total_solar
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
+## calculate_monthly_totals
+```sql
+CREATE OR REPLACE FUNCTION calculate_monthly_totals(id INT)
+RETURNS JSON AS $$
+DECLARE
+    total_production FLOAT;
+    total_grid FLOAT;
+    total_solar FLOAT;
+    total_usage FLOAT;
+BEGIN
+    -- Calculate total_production in kW hours for the past 30 days based on records_tbl
+    SELECT SUM(device_tbl.device_wattage * records_tbl.records_minutes / 60)
+    INTO total_production
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '30 days' AND 
+          device_tbl.device_usage = true;
+
+    -- Calculate total_grid and total_solar for the past 30 days based on device_tbl
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = true
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_grid
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '30 days';
+
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = false
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_solar
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '30 days';
+
+    -- Return the calculated values as a JSON object
+    RETURN json_build_object(
+        'total_production', total_production,
+        'total_grid', total_grid,
+        'total_solar', total_solar,
+        'total_usage', total_grid + total_solar
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
+## calculate_weekly_totals
+```sql
+CREATE OR REPLACE FUNCTION calculate_weekly_totals(id INT)
+RETURNS JSON AS $$
+DECLARE
+    total_production FLOAT;
+    total_grid FLOAT;
+    total_solar FLOAT;
+    total_usage FLOAT;
+BEGIN
+    -- Calculate total_production in kW hours for the past 7 days based on records_tbl
+    SELECT SUM(device_tbl.device_wattage * records_tbl.records_minutes / 60)
+    INTO total_production
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '7 days' AND 
+          device_tbl.device_usage = true;
+
+    -- Calculate total_grid and total_solar for the past 7 days based on device_tbl
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = true
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_grid
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '7 days';
+
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = false
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_solar
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND 
+          TO_TIMESTAMP(records_tbl.records_time, 'YYYY-MM-DD HH24:MI:SS') >= NOW() - INTERVAL '7 days';
+
+    -- Return the calculated values as a JSON object
+    RETURN json_build_object(
+        'total_production', total_production,
+        'total_grid', total_grid,
+        'total_solar', total_solar,
+        'total_usage', total_grid + total_solar
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
+## calculate_daily_totals
+```sql
+CREATE OR REPLACE FUNCTION calculate_daily_totals(id INT)
+RETURNS JSON AS $$
+DECLARE
+    total_production FLOAT;
+    total_grid FLOAT;
+    total_solar FLOAT;
+    total_usage FLOAT;
+BEGIN
+    -- Calculate total_production in kW hours for the current date based on records_tbl
+    SELECT SUM(device_tbl.device_wattage * records_tbl.records_minutes / 60)
+    INTO total_production
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND DATE(records_tbl.records_time) = CURRENT_DATE AND device_tbl.device_usage = true;
+
+    -- Calculate total_grid and total_solar for the current date based on device_tbl
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = true
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_grid
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND DATE(records_tbl.records_time) = CURRENT_DATE;
+
+    SELECT SUM(CASE WHEN device_tbl.device_usage = false AND device_tbl.device_normal = false
+                    THEN device_tbl.device_wattage * records_tbl.records_minutes / 60 ELSE 0 END)
+    INTO total_solar
+    FROM records_tbl
+    INNER JOIN device_tbl ON records_tbl.device_id = device_tbl.device_id
+    WHERE records_tbl.user_id = id AND DATE(records_tbl.records_time) = CURRENT_DATE;
+
+    -- Return the calculated values as a JSON object
+    RETURN json_build_object(
+        'total_production', total_production,
+        'total_grid', total_grid,
+        'total_solar', total_solar,
+        'total_usage', total_grid + total_solar
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
+## calculate_hourly_totals
+```sql
+CREATE OR REPLACE FUNCTION calculate_hourly_totals(id INT)
+RETURNS TABLE (
+    record_interval TIME,
+    total_production_power FLOAT,
+    total_usage_power FLOAT
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        time_intervals.record_interval,
+        COALESCE(SUM(CASE WHEN device_tbl.device_usage = true THEN (device_tbl.device_wattage * records_tbl.records_minutes / 60.0) ELSE 0 END), 0) AS total_production_power,
+        COALESCE(SUM(CASE WHEN device_tbl.device_usage = false THEN (device_tbl.device_wattage * records_tbl.records_minutes / 60.0) ELSE 0 END), 0) AS total_usage_power
+    FROM (
+        SELECT '00:00:00'::TIME AS record_interval
+        UNION ALL SELECT '04:00:00'::TIME
+        UNION ALL SELECT '08:00:00'::TIME
+        UNION ALL SELECT '12:00:00'::TIME
+        UNION ALL SELECT '16:00:00'::TIME
+        UNION ALL SELECT '20:00:00'::TIME
+    ) AS time_intervals
+    LEFT JOIN records_tbl ON
+        records_tbl.records_time::TIME >= time_intervals.record_interval
+        AND records_tbl.records_time::TIME < time_intervals.record_interval + '4 hours'::INTERVAL
+        AND DATE(records_tbl.records_time) = CURRENT_DATE
+        AND records_tbl.user_id = id
+    LEFT JOIN device_tbl ON
+        records_tbl.device_id = device_tbl.device_id
+    GROUP BY time_intervals.record_interval
+    ORDER BY time_intervals.record_interval;
+END;
+$$ LANGUAGE plpgsql;
+```
+## get_hourly_totals
+```sql
+CREATE OR REPLACE FUNCTION get_time()
+RETURNS JSON AS $$
+
+DECLARE
+    last_record_time TIMESTAMP;
+    next_record_time TIMESTAMP;
+BEGIN
+    -- Set last_record_time and next_record_time to the current time rounded down to the nearest four-hour interval
+    last_record_time := CURRENT_TIMESTAMP;
+    last_record_time := CURRENT_DATE + ('00:00:00'::TIME+ (EXTRACT(HOUR FROM last_record_time)::INT / 4 * 4) * INTERVAL '1 HOUR');
+    next_record_time := last_record_time + '4 hours'::INTERVAL;
+
+    -- Create the result as a JSON object with the date included
+    RETURN json_build_object(
+      'recent_time', TO_CHAR(last_record_time, 'YYYY-MM-DD HH24:MI:SS'), -- Format the date
+      'next_time', TO_CHAR(next_record_time, 'YYYY-MM-DD HH24:MI:SS')
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
+## get_time
+```sql
+CREATE OR REPLACE FUNCTION get_time()
+RETURNS JSON AS $$
+
+DECLARE
+    last_record_time TIMESTAMP;
+    next_record_time TIMESTAMP;
+BEGIN
+    -- Set last_record_time and next_record_time to the current time rounded down to the nearest four-hour interval
+    last_record_time := CURRENT_TIMESTAMP;
+    last_record_time := CURRENT_DATE + ('00:00:00'::TIME+ (EXTRACT(HOUR FROM last_record_time)::INT / 4 * 4) * INTERVAL '1 HOUR');
+    next_record_time := last_record_time + '4 hours'::INTERVAL;
+
+    -- Create the result as a JSON object with the date included
+    RETURN json_build_object(
+      'recent_time', TO_CHAR(last_record_time, 'YYYY-MM-DD HH24:MI:SS'), -- Format the date
+      'next_time', TO_CHAR(next_record_time, 'YYYY-MM-DD HH24:MI:SS')
+    );
+END;
+$$ LANGUAGE plpgsql;
+```
