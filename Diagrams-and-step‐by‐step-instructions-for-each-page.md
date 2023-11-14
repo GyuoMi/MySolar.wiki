@@ -39,13 +39,13 @@ If no input is entered, the default values will be provided.
 <img src="https://github.com/GyuoMi/MySolar/assets/127943540/444fe26e-104a-47f5-964d-4a0032fcc179" width=30% height=30%>
 
 ###  Usage Tab
-![usage-3](https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4) 
+<img src="https://github.com/GyuoMi/MySolar/assets/127943540/4f2ab64a-d067-46fd-9f9d-5b35b24914b4" width=30% height=30%>
 
 ### Stats Tab
-![statsTab](https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce) 
+<img src="https://github.com/GyuoMi/MySolar/assets/127943540/bf9e3594-3d8b-4336-99cf-b9592530acce" width=30% height=30%>
 
 ### Burger Menu
-![burger](https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964)
+<img src="https://github.com/GyuoMi/MySolar/assets/127943540/5dd43869-69e9-470b-a94d-c31e4bdef964" width=30% height=30%>
 
 ## Devices Page
 ![image]()
