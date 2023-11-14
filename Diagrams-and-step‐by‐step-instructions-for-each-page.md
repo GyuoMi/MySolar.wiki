@@ -90,7 +90,24 @@ Burger menu overlay to allow navigation between pages.
 3.	`Devices Button`: when clicked takes user to devices page. 
 
 ## Devices Page
-![image]()
+### Main devices page
+![image](https://images-ext-1.discordapp.net/external/XcFEsDpNbHOM_zofU7KV-17OtAc944z7qCUK63wXpqA/https/github.com/GyuoMi/MySolar/assets/88923579/e8b3307d-dee6-490a-ab02-35b6df1e358f?width=377&height=661)
+1. `Burger button` this will just show the drawer and allow the user to select from options mentioned above.
+2. `Device name and wattage label` should show each device from the created Device List per user and display the respective values.
+3. `Swiping left` will prompt the user to delete a device
+4. `Plus button` will allow the user to add a new device
+
+### Editing/Adding Device
+![image](https://images-ext-2.discordapp.net/external/8wQCSzY2abvzLPJ-Is0alYzLA-wm3RSUDMRnbP7Jvy4/https/github.com/GyuoMi/MySolar/assets/88923579/e4226097-8c0a-4c48-bc17-fdc5545f88a6?width=377&height=662)
+This popup functions the similar way to the one for editing devices. Both allow the following:
+1. `Device name textfield` for giving/changing a device's name
+2. `Device Usage switch` allows the user to indicate whether the device is a producer or consumer, a label additionally updates to reflect this
+3. `Device voltage textfield` takes input/allows changes to device's voltage
+4. `Device wattage textfield` takes input/allows changes to device's wattage
+5. `Device loadshedding switch` lets the user indicate whether they want to use the device during loadshedding or not
+6. `Device normal switch` lets the user indicate whether they want to use the device off of normally grid power of solar power
+
+
 ## Tracking Page
 ![image]()
 ## Recommendations Page
