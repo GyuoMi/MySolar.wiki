@@ -110,7 +110,7 @@ This popup functions the similar way to the one for editing devices. Both allow 
 
 
 ## Tracking Page
-![image](https://github.com/GyuoMi/MySolar/assets/127884572/72dc3593-fa4b-46f7-8a1d-24058a5052ff)
+
 
 ## Recommendations Page
 ![image]()
