@@ -109,7 +109,8 @@ This popup functions the similar way to the one for editing devices. Both allow 
 
 
 ## Tracking Page
-![image]()
+![Untitled Diagram drawio](https://github.com/GyuoMi/MySolar/assets/127884572/b9682bf5-4bc2-4107-922f-254ae34759fe)
+
 ## Recommendations Page
 ![image]()
 
