@@ -111,8 +111,13 @@ This popup functions the similar way to the one for editing devices. Both allow 
 
 ## Tracking Page
 ![image](https://github.com/GyuoMi/MySolar/assets/127884572/384c857b-8f13-4cc7-b5f1-9285f785b8a3)
+1. `Device Name` for displaying the names of the user's devices
+2. `Minuted Textfield` where a user enters the amount of minutes that they used each device for
+3. `Save Button` for saving the minutes entered
 
+### User has no devices on system
 ![image](https://github.com/GyuoMi/MySolar/assets/127884572/ee610c34-4d55-4fbb-8719-8a5e55534ca9)
+1. `Add Devices Button` to redirect a user to the `Devices Page`
 
 ## Recommendations Page
 ![image]()
