@@ -99,6 +99,7 @@ Burger menu overlay to allow navigation between pages.
 
 ### Editing/Adding Device
 ![image](https://images-ext-2.discordapp.net/external/8wQCSzY2abvzLPJ-Is0alYzLA-wm3RSUDMRnbP7Jvy4/https/github.com/GyuoMi/MySolar/assets/88923579/e4226097-8c0a-4c48-bc17-fdc5545f88a6?width=377&height=662)
+
 This popup functions the similar way to the one for editing devices. Both allow the following:
 1. `Device name textfield` for giving/changing a device's name
 2. `Device Usage switch` allows the user to indicate whether the device is a producer or consumer, a label additionally updates to reflect this
@@ -110,6 +111,8 @@ This popup functions the similar way to the one for editing devices. Both allow 
 
 ## Tracking Page
 ![image](https://github.com/GyuoMi/MySolar/assets/127884572/18231ddd-1432-4d20-9ad4-35997d58a5b5)
+
+![image](https://github.com/GyuoMi/MySolar/assets/127884572/f5987194-b483-4bb2-87ca-f862b6d13c36)
 
 ## Recommendations Page
 ![image]()
