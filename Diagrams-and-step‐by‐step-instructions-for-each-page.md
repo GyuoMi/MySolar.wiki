@@ -120,7 +120,8 @@ This popup functions the similar way to the one for editing devices. Both allow 
 1. `Add Devices Button` to redirect a user to the `Devices Page`
 
 ## Recommendations Page
-![image]()
+![image](https://github.com/GyuoMi/MySolar/assets/88923579/a0966587-b009-41f1-b201-2e54ffb111ff)
+
 
 ## Settings Page
 ![settings_page drawio](https://github.com/GyuoMi/MySolar/assets/46680594/8f3988ef-69ed-48ba-a502-81b790155b4b)
